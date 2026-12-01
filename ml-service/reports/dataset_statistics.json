@@ -1,0 +1,91 @@
+{
+  "schema_validation": {
+    "required_columns": [
+      "dataset",
+      "original_label",
+      "source_record_id",
+      "text"
+    ],
+    "all_required_columns_present": true,
+    "non_string_label_records": 0,
+    "non_string_message_records": 0
+  },
+  "total_records": 11545,
+  "records_by_dataset": {
+    "mendeley_smishing": 5971,
+    "uci_sms_spam": 5574
+  },
+  "original_label_distribution_by_dataset": {
+    "mendeley_smishing": {
+      "ham": 4844,
+      "Smishing": 616,
+      "spam": 466,
+      "Spam": 23,
+      "smishing": 22
+    },
+    "uci_sms_spam": {
+      "ham": 4827,
+      "spam": 747
+    }
+  },
+  "normalized_label_distribution": {
+    "ham": 9671,
+    "spam": 1236,
+    "smishing": 638
+  },
+  "missing_or_blank_text_records": 0,
+  "missing_label_records": 0,
+  "unknown_label_records": 0,
+  "exact_duplicate_message_groups": 4929,
+  "exact_duplicate_excess_records": 5441,
+  "near_duplicate_groups": 298,
+  "near_duplicate_similarity_threshold": 0.9,
+  "conflicting_exact_label_groups": 285,
+  "conflicting_exact_or_near_label_groups": 220,
+  "records_in_conflicting_exact_or_near_label_groups": 886,
+  "cross_dataset_exact_message_overlap": 4886,
+  "cross_dataset_exact_or_near_duplicate_groups": 4889,
+  "message_length_characters": {
+    "count": 11545,
+    "mean": 81.90653962754439,
+    "median": 64.0,
+    "p25": 37.0,
+    "p75": 125.0,
+    "p95": 161.0,
+    "max": 910
+  },
+  "url_presence_by_label": {
+    "ham": {
+      "records": 9671,
+      "with_url": 4,
+      "url_rate": 0.0004136076931030917
+    },
+    "smishing": {
+      "records": 638,
+      "with_url": 98,
+      "url_rate": 0.1536050156739812
+    },
+    "spam": {
+      "records": 1236,
+      "with_url": 191,
+      "url_rate": 0.15453074433656958
+    }
+  },
+  "primary_task_source_class_distribution": {
+    "ham": 4844,
+    "smishing": 638
+  },
+  "primary_task_source_class_imbalance_ratio": 7.592476489028213,
+  "primary_task_conflicting_groups": 0,
+  "primary_task_eligible_records": 5482,
+  "primary_task_eligible_class_distribution": {
+    "ham": 4844,
+    "smishing": 638
+  },
+  "primary_task_eligible_class_imbalance_ratio": 7.592476489028213,
+  "primary_task_included_labels": [
+    "ham",
+    "smishing"
+  ],
+  "generic_spam_is_not_treated_as_phishing": true
+}

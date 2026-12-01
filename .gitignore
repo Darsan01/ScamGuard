@@ -1,0 +1,36 @@
+# Dependencies
+node_modules/
+venv/
+.venv/
+
+# Builds and caches
+.expo/
+dist/
+build/
+coverage/
+__pycache__/
+*.pyc
+.pytest_cache/
+ml-service/.pytest-tmp/
+
+# Private source messages and generated model/split artifacts
+ml-service/datasets/raw/*
+!ml-service/datasets/raw/.gitkeep
+ml-service/datasets/processed/*
+!ml-service/datasets/processed/.gitkeep
+ml-service/datasets/splits/*
+!ml-service/datasets/splits/.gitkeep
+ml-service/models/*
+!ml-service/models/.gitkeep
+
+# Environment and secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# Logs and OS files
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,712 @@
+{
+  "phase": 4,
+  "model_version": "1.0.0",
+  "random_seed": 42,
+  "positive_label": "smishing",
+  "threshold": 0.5,
+  "threshold_policy": "Estimator default decision threshold; no threshold tuning.",
+  "selection_policy": "Choose each model family configuration by validation SMISHING F1, then balanced accuracy, macro F1, and lower training time.",
+  "data_accessed": {
+    "training_records": 3836,
+    "validation_records": 822,
+    "training_sha256": "3997d3ab1a79151e9a732e38431b30f3955391be373d0eace16fa5e175257da2",
+    "validation_sha256": "d4ed276d8614c3d3e5fc3bb550e1fc066ca4f22b65eef5626f2d75aa580ceaf6",
+    "held_out_test_split_opened": false
+  },
+  "class_counts": {
+    "training": {
+      "ham": 3390,
+      "smishing": 446
+    },
+    "validation": {
+      "ham": 726,
+      "smishing": 96
+    }
+  },
+  "feature_config": {
+    "analyzer": "word",
+    "ngram_range": [
+      1,
+      2
+    ],
+    "min_df": 2,
+    "max_features": 40000,
+    "strip_accents": "unicode",
+    "sublinear_tf": true,
+    "lowercase": true
+  },
+  "software_versions": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0",
+    "matplotlib": "3.11.2"
+  },
+  "selected_models": {
+    "logistic_regression": {
+      "model_id": "logistic_regression",
+      "model_version": "1.0.0",
+      "random_seed": 42,
+      "positive_label": "smishing",
+      "decision_threshold": 0.5,
+      "threshold_policy": "Estimator default; no threshold tuning.",
+      "configuration": {
+        "C": 1.0,
+        "class_weight": "balanced"
+      },
+      "feature_config": {
+        "analyzer": "word",
+        "ngram_range": [
+          1,
+          2
+        ],
+        "min_df": 2,
+        "max_features": 40000,
+        "strip_accents": "unicode",
+        "sublinear_tf": true,
+        "lowercase": true
+      },
+      "selection_metric": "validation F1 for SMISHING",
+      "training_records": 3836,
+      "validation_records": 822,
+      "training_class_counts": {
+        "ham": 3390,
+        "smishing": 446
+      },
+      "validation_class_counts": {
+        "ham": 726,
+        "smishing": 96
+      },
+      "training_sha256": "3997d3ab1a79151e9a732e38431b30f3955391be373d0eace16fa5e175257da2",
+      "validation_sha256": "d4ed276d8614c3d3e5fc3bb550e1fc066ca4f22b65eef5626f2d75aa580ceaf6",
+      "training_time_seconds": 0.09156439999969734,
+      "validation_metrics": {
+        "model_id": "logistic_regression",
+        "configuration": {
+          "C": 1.0,
+          "class_weight": "balanced"
+        },
+        "training_time_seconds": 0.09156439999969734,
+        "accuracy": 0.9975669099756691,
+        "balanced_accuracy": 0.9986225895316805,
+        "precision_smishing": 0.9795918367346939,
+        "recall_smishing": 1.0,
+        "f1_smishing": 0.9896907216494846,
+        "macro_f1": 0.9941557056523285,
+        "specificity_ham": 0.9972451790633609,
+        "false_positive_rate": 0.0027548209366391185,
+        "false_negative_rate": 0.0,
+        "roc_auc": 0.9998565197428834,
+        "average_precision": 0.9988871028644091,
+        "confusion_matrix": {
+          "labels": [
+            "ham",
+            "smishing"
+          ],
+          "matrix": [
+            [
+              724,
+              2
+            ],
+            [
+              0,
+              96
+            ]
+          ],
+          "true_negative": 724,
+          "false_positive": 2,
+          "false_negative": 0,
+          "true_positive": 96
+        },
+        "validation_prediction_seconds": 0.01376680000066699,
+        "prediction_latency_ms_per_message": 0.01674793187429074,
+        "display_name": "Logistic Regression"
+      },
+      "software_versions": {
+        "numpy": "2.5.5",
+        "pandas": "3.1.2",
+        "scikit-learn": "1.9.1",
+        "joblib": "1.6.0"
+      },
+      "score_note": "Uncalibrated model score; not a probability of fraud."
+    },
+    "random_forest": {
+      "model_id": "random_forest",
+      "model_version": "1.0.0",
+      "random_seed": 42,
+      "positive_label": "smishing",
+      "decision_threshold": 0.5,
+      "threshold_policy": "Estimator default; no threshold tuning.",
+      "configuration": {
+        "n_estimators": 100,
+        "max_depth": null,
+        "min_samples_split": 2,
+        "min_samples_leaf": 1,
+        "class_weight": null
+      },
+      "feature_config": {
+        "analyzer": "word",
+        "ngram_range": [
+          1,
+          2
+        ],
+        "min_df": 2,
+        "max_features": 40000,
+        "strip_accents": "unicode",
+        "sublinear_tf": true,
+        "lowercase": true
+      },
+      "selection_metric": "validation F1 for SMISHING",
+      "training_records": 3836,
+      "validation_records": 822,
+      "training_class_counts": {
+        "ham": 3390,
+        "smishing": 446
+      },
+      "validation_class_counts": {
+        "ham": 726,
+        "smishing": 96
+      },
+      "training_sha256": "3997d3ab1a79151e9a732e38431b30f3955391be373d0eace16fa5e175257da2",
+      "validation_sha256": "d4ed276d8614c3d3e5fc3bb550e1fc066ca4f22b65eef5626f2d75aa580ceaf6",
+      "training_time_seconds": 0.4792167999985395,
+      "validation_metrics": {
+        "model_id": "random_forest",
+        "configuration": {
+          "n_estimators": 100,
+          "max_depth": null,
+          "min_samples_split": 2,
+          "min_samples_leaf": 1,
+          "class_weight": null
+        },
+        "training_time_seconds": 0.4792167999985395,
+        "accuracy": 0.9927007299270073,
+        "balanced_accuracy": 0.96875,
+        "precision_smishing": 1.0,
+        "recall_smishing": 0.9375,
+        "f1_smishing": 0.967741935483871,
+        "macro_f1": 0.9818133545732113,
+        "specificity_ham": 1.0,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 0.0625,
+        "roc_auc": 1.0,
+        "average_precision": 1.0,
+        "confusion_matrix": {
+          "labels": [
+            "ham",
+            "smishing"
+          ],
+          "matrix": [
+            [
+              726,
+              0
+            ],
+            [
+              6,
+              90
+            ]
+          ],
+          "true_negative": 726,
+          "false_positive": 0,
+          "false_negative": 6,
+          "true_positive": 90
+        },
+        "validation_prediction_seconds": 0.04074690000015835,
+        "prediction_latency_ms_per_message": 0.04957043795639702,
+        "display_name": "Random Forest"
+      },
+      "software_versions": {
+        "numpy": "2.5.5",
+        "pandas": "3.1.2",
+        "scikit-learn": "1.9.1",
+        "joblib": "1.6.0"
+      },
+      "score_note": "Uncalibrated model score; not a probability of fraud."
+    }
+  },
+  "validation_candidates": [
+    {
+      "model_id": "dummy_classifier",
+      "display_name": "Majority Dummy",
+      "configuration": {
+        "strategy": "most_frequent",
+        "threshold": 0.5
+      },
+      "training_time_seconds": 0.0010669000002963003,
+      "accuracy": 0.8832116788321168,
+      "balanced_accuracy": 0.5,
+      "precision_smishing": 0.0,
+      "recall_smishing": 0.0,
+      "f1_smishing": 0.0,
+      "macro_f1": 0.4689922480620155,
+      "specificity_ham": 1.0,
+      "false_positive_rate": 0.0,
+      "false_negative_rate": 1.0,
+      "roc_auc": 0.5,
+      "average_precision": 0.11678832116788321,
+      "confusion_matrix": {
+        "labels": [
+          "ham",
+          "smishing"
+        ],
+        "matrix": [
+          [
+            726,
+            0
+          ],
+          [
+            96,
+            0
+          ]
+        ],
+        "true_negative": 726,
+        "false_positive": 0,
+        "false_negative": 96,
+        "true_positive": 0
+      },
+      "validation_prediction_seconds": 5.0799999371520244e-05,
+      "prediction_latency_ms_per_message": 6.180048585343096e-05
+    },
+    {
+      "model_id": "logistic_regression",
+      "configuration": {
+        "C": 0.1,
+        "class_weight": null
+      },
+      "training_time_seconds": 0.09110429999964254,
+      "accuracy": 0.8832116788321168,
+      "balanced_accuracy": 0.5,
+      "precision_smishing": 0.0,
+      "recall_smishing": 0.0,
+      "f1_smishing": 0.0,
+      "macro_f1": 0.4689922480620155,
+      "specificity_ham": 1.0,
+      "false_positive_rate": 0.0,
+      "false_negative_rate": 1.0,
+      "roc_auc": 0.9991391184573003,
+      "average_precision": 0.9936624759062088,
+      "confusion_matrix": {
+        "labels": [
+          "ham",
+          "smishing"
+        ],
+        "matrix": [
+          [
+            726,
+            0
+          ],
+          [
+            96,
+            0
+          ]
+        ],
+        "true_negative": 726,
+        "false_positive": 0,
+        "false_negative": 96,
+        "true_positive": 0
+      },
+      "validation_prediction_seconds": 0.011167500000738073,
+      "prediction_latency_ms_per_message": 0.013585766424255564,
+      "display_name": "Logistic Regression"
+    },
+    {
+      "model_id": "logistic_regression",
+      "configuration": {
+        "C": 0.1,
+        "class_weight": "balanced"
+      },
+      "training_time_seconds": 0.09096649999810325,
+      "accuracy": 0.9939172749391727,
+      "balanced_accuracy": 0.9829975895316805,
+      "precision_smishing": 0.9789473684210527,
+      "recall_smishing": 0.96875,
+      "f1_smishing": 0.9738219895287958,
+      "macro_f1": 0.9851904166501515,
+      "specificity_ham": 0.9972451790633609,
+      "false_positive_rate": 0.0027548209366391185,
+      "false_negative_rate": 0.03125,
+      "roc_auc": 0.9996269513314968,
+      "average_precision": 0.9970787542130459,
+      "confusion_matrix": {
+        "labels": [
+          "ham",
+          "smishing"
+        ],
+        "matrix": [
+          [
+            724,
+            2
+          ],
+          [
+            3,
+            93
+          ]
+        ],
+        "true_negative": 724,
+        "false_positive": 2,
+        "false_negative": 3,
+        "true_positive": 93
+      },
+      "validation_prediction_seconds": 0.012787899999239016,
+      "prediction_latency_ms_per_message": 0.015557055960144789,
+      "display_name": "Logistic Regression"
+    },
+    {
+      "model_id": "logistic_regression",
+      "configuration": {
+        "C": 1.0,
+        "class_weight": null
+      },
+      "training_time_seconds": 0.09274619999814604,
+      "accuracy": 0.9805352798053528,
+      "balanced_accuracy": 0.9166666666666667,
+      "precision_smishing": 1.0,
+      "recall_smishing": 0.8333333333333334,
+      "f1_smishing": 0.9090909090909091,
+      "macro_f1": 0.9490958632648006,
+      "specificity_ham": 1.0,
+      "false_positive_rate": 0.0,
+      "false_negative_rate": 0.16666666666666666,
+      "roc_auc": 0.9998421717171718,
+      "average_precision": 0.998784031332766,
+      "confusion_matrix": {
+        "labels": [
+          "ham",
+          "smishing"
+        ],
+        "matrix": [
+          [
+            726,
+            0
+          ],
+          [
+            16,
+            80
+          ]
+        ],
+        "true_negative": 726,
+        "false_positive": 0,
+        "false_negative": 16,
+        "true_positive": 80
+      },
+      "validation_prediction_seconds": 0.011348500000167405,
+      "prediction_latency_ms_per_message": 0.013805961070763267,
+      "display_name": "Logistic Regression"
+    },
+    {
+      "model_id": "logistic_regression",
+      "configuration": {
+        "C": 1.0,
+        "class_weight": "balanced"
+      },
+      "training_time_seconds": 0.09156439999969734,
+      "accuracy": 0.9975669099756691,
+      "balanced_accuracy": 0.9986225895316805,
+      "precision_smishing": 0.9795918367346939,
+      "recall_smishing": 1.0,
+      "f1_smishing": 0.9896907216494846,
+      "macro_f1": 0.9941557056523285,
+      "specificity_ham": 0.9972451790633609,
+      "false_positive_rate": 0.0027548209366391185,
+      "false_negative_rate": 0.0,
+      "roc_auc": 0.9998565197428834,
+      "average_precision": 0.9988871028644091,
+      "confusion_matrix": {
+        "labels": [
+          "ham",
+          "smishing"
+        ],
+        "matrix": [
+          [
+            724,
+            2
+          ],
+          [
+            0,
+            96
+          ]
+        ],
+        "true_negative": 724,
+        "false_positive": 2,
+        "false_negative": 0,
+        "true_positive": 96
+      },
+      "validation_prediction_seconds": 0.01376680000066699,
+      "prediction_latency_ms_per_message": 0.01674793187429074,
+      "display_name": "Logistic Regression"
+    },
+    {
+      "model_id": "logistic_regression",
+      "configuration": {
+        "C": 10.0,
+        "class_weight": null
+      },
+      "training_time_seconds": 0.0936011999983748,
+      "accuracy": 0.9951338199513382,
+      "balanced_accuracy": 0.9791666666666667,
+      "precision_smishing": 1.0,
+      "recall_smishing": 0.9583333333333334,
+      "f1_smishing": 0.9787234042553191,
+      "macro_f1": 0.9879880757540331,
+      "specificity_ham": 1.0,
+      "false_positive_rate": 0.0,
+      "false_negative_rate": 0.041666666666666664,
+      "roc_auc": 0.9998852157943068,
+      "average_precision": 0.9991482221430428,
+      "confusion_matrix": {
+        "labels": [
+          "ham",
+          "smishing"
+        ],
+        "matrix": [
+          [
+            726,
+            0
+          ],
+          [
+            4,
+            92
+          ]
+        ],
+        "true_negative": 726,
+        "false_positive": 0,
+        "false_negative": 4,
+        "true_positive": 92
+      },
+      "validation_prediction_seconds": 0.012230100001033861,
+      "prediction_latency_ms_per_message": 0.01487846715454241,
+      "display_name": "Logistic Regression"
+    },
+    {
+      "model_id": "logistic_regression",
+      "configuration": {
+        "C": 10.0,
+        "class_weight": "balanced"
+      },
+      "training_time_seconds": 0.09466169999905105,
+      "accuracy": 0.9951338199513382,
+      "balanced_accuracy": 0.9882059228650137,
+      "precision_smishing": 0.9791666666666666,
+      "recall_smishing": 0.9791666666666666,
+      "f1_smishing": 0.9791666666666666,
+      "macro_f1": 0.9882059228650137,
+      "specificity_ham": 0.9972451790633609,
+      "false_positive_rate": 0.0027548209366391185,
+      "false_negative_rate": 0.020833333333333332,
+      "roc_auc": 0.9998995638200183,
+      "average_precision": 0.9992590377458797,
+      "confusion_matrix": {
+        "labels": [
+          "ham",
+          "smishing"
+        ],
+        "matrix": [
+          [
+            724,
+            2
+          ],
+          [
+            2,
+            94
+          ]
+        ],
+        "true_negative": 724,
+        "false_positive": 2,
+        "false_negative": 2,
+        "true_positive": 94
+      },
+      "validation_prediction_seconds": 0.013069500000710832,
+      "prediction_latency_ms_per_message": 0.01589963503736111,
+      "display_name": "Logistic Regression"
+    },
+    {
+      "model_id": "random_forest",
+      "configuration": {
+        "n_estimators": 100,
+        "max_depth": null,
+        "min_samples_split": 2,
+        "min_samples_leaf": 1,
+        "class_weight": null
+      },
+      "training_time_seconds": 0.4792167999985395,
+      "accuracy": 0.9927007299270073,
+      "balanced_accuracy": 0.96875,
+      "precision_smishing": 1.0,
+      "recall_smishing": 0.9375,
+      "f1_smishing": 0.967741935483871,
+      "macro_f1": 0.9818133545732113,
+      "specificity_ham": 1.0,
+      "false_positive_rate": 0.0,
+      "false_negative_rate": 0.0625,
+      "roc_auc": 1.0,
+      "average_precision": 1.0,
+      "confusion_matrix": {
+        "labels": [
+          "ham",
+          "smishing"
+        ],
+        "matrix": [
+          [
+            726,
+            0
+          ],
+          [
+            6,
+            90
+          ]
+        ],
+        "true_negative": 726,
+        "false_positive": 0,
+        "false_negative": 6,
+        "true_positive": 90
+      },
+      "validation_prediction_seconds": 0.04074690000015835,
+      "prediction_latency_ms_per_message": 0.04957043795639702,
+      "display_name": "Random Forest"
+    },
+    {
+      "model_id": "random_forest",
+      "configuration": {
+        "n_estimators": 100,
+        "max_depth": null,
+        "min_samples_split": 2,
+        "min_samples_leaf": 1,
+        "class_weight": "balanced"
+      },
+      "training_time_seconds": 0.5680929999980435,
+      "accuracy": 0.9914841849148418,
+      "balanced_accuracy": 0.9635416666666667,
+      "precision_smishing": 1.0,
+      "recall_smishing": 0.9270833333333334,
+      "f1_smishing": 0.9621621621621622,
+      "macro_f1": 0.9786821777226165,
+      "specificity_ham": 1.0,
+      "false_positive_rate": 0.0,
+      "false_negative_rate": 0.07291666666666667,
+      "roc_auc": 1.0,
+      "average_precision": 1.0,
+      "confusion_matrix": {
+        "labels": [
+          "ham",
+          "smishing"
+        ],
+        "matrix": [
+          [
+            726,
+            0
+          ],
+          [
+            7,
+            89
+          ]
+        ],
+        "true_negative": 726,
+        "false_positive": 0,
+        "false_negative": 7,
+        "true_positive": 89
+      },
+      "validation_prediction_seconds": 0.03474410000126227,
+      "prediction_latency_ms_per_message": 0.04226776155871322,
+      "display_name": "Random Forest"
+    },
+    {
+      "model_id": "random_forest",
+      "configuration": {
+        "n_estimators": 200,
+        "max_depth": 30,
+        "min_samples_split": 2,
+        "min_samples_leaf": 1,
+        "class_weight": "balanced_subsample"
+      },
+      "training_time_seconds": 1.0936806999998225,
+      "accuracy": 0.9878345498783455,
+      "balanced_accuracy": 0.9479166666666667,
+      "precision_smishing": 1.0,
+      "recall_smishing": 0.8958333333333334,
+      "f1_smishing": 0.945054945054945,
+      "macro_f1": 0.9691074998872536,
+      "specificity_ham": 1.0,
+      "false_positive_rate": 0.0,
+      "false_negative_rate": 0.10416666666666667,
+      "roc_auc": 1.0,
+      "average_precision": 1.0,
+      "confusion_matrix": {
+        "labels": [
+          "ham",
+          "smishing"
+        ],
+        "matrix": [
+          [
+            726,
+            0
+          ],
+          [
+            10,
+            86
+          ]
+        ],
+        "true_negative": 726,
+        "false_positive": 0,
+        "false_negative": 10,
+        "true_positive": 86
+      },
+      "validation_prediction_seconds": 0.045042200001262245,
+      "prediction_latency_ms_per_message": 0.05479586374849422,
+      "display_name": "Random Forest"
+    },
+    {
+      "model_id": "random_forest",
+      "configuration": {
+        "n_estimators": 100,
+        "max_depth": 20,
+        "min_samples_split": 5,
+        "min_samples_leaf": 2,
+        "class_weight": "balanced"
+      },
+      "training_time_seconds": 0.42867419999856793,
+      "accuracy": 0.9902676399026764,
+      "balanced_accuracy": 0.9583333333333333,
+      "precision_smishing": 1.0,
+      "recall_smishing": 0.9166666666666666,
+      "f1_smishing": 0.9565217391304348,
+      "macro_f1": 0.9755211435378202,
+      "specificity_ham": 1.0,
+      "false_positive_rate": 0.0,
+      "false_negative_rate": 0.08333333333333333,
+      "roc_auc": 0.9998565197428834,
+      "average_precision": 0.9988979496659128,
+      "confusion_matrix": {
+        "labels": [
+          "ham",
+          "smishing"
+        ],
+        "matrix": [
+          [
+            726,
+            0
+          ],
+          [
+            8,
+            88
+          ]
+        ],
+        "true_negative": 726,
+        "false_positive": 0,
+        "false_negative": 8,
+        "true_positive": 88
+      },
+      "validation_prediction_seconds": 0.04185010000037437,
+      "prediction_latency_ms_per_message": 0.05091253041408074,
+      "display_name": "Random Forest"
+    }
+  ],
+  "reports": {
+    "metrics_csv": "reports\\model_validation_metrics.csv",
+    "comparison_chart": "reports\\figures\\model_validation_comparison.png"
+  },
+  "limitations": [
+    "Validation results are development-stage results, not final held-out test results.",
+    "Classifier scores are uncalibrated and are not probabilities of real-world fraud.",
+    "The historical dataset and approximate duplicate screening limit external validity."
+  ]
+}
